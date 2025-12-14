@@ -1,0 +1,31 @@
+<?php
+
+// главная страница
+headpage();
+
+
+function headpage() {
+  global $sp;
+  include 'setup.php';
+  DB_conn();
+
+  $sql = 'SELECT section, section.id AS sectionid, news.id AS newsid, newsdate, title, numimgnews, filextimgnews' . 
+  ' FROM news, section WHERE newsvis = 1 AND section.id = news.sectionid' . 
+  ' ORDER BY section.id ASC, newsdate DESC, news.id DESC'; 
+
+  error_reporting(0);
+  mysqli_report(MYSQLI_REPORT_OFF);   
+
+  $result = $sp['db']->query($sql);
+
+  include 'blk_title_news.php';
+
+  while($row = $result->fetch_assoc()) {
+    blk_title_news($row);
+  }
+  blk_title_news(null);
+}
+
+
+
+?>
